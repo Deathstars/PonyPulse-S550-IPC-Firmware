@@ -2,16 +2,26 @@
 
 <h1 align="center"><a href="https://mustangflasher.web.app/">👉 Open the PonyPulse Web flasher</a></h1>
 
-**Install the current beta with a USB vLinker FS.** The entire flash runs in your browser. There’s no flashing software to install or license to buy.
+**PonyPulse Web works with a USB vLinker FS.** The entire flash runs in your browser. There’s no flashing software to install or license to buy.
 
 PonyPulse is custom firmware for Ford’s digital instrument cluster. It offers ten layouts, live gauges and cards you control from the steering wheel.
 
 [Installation](#installation) · [Step-by-step screenshots](INSTALLATION.md) · [Layouts](#choosing-a-layout) · [Card order](#cards-and-steering-wheel-controls) · [Speed-limit signs](#speed-limit-signs-and-forscan) · [Mustang6G](https://www.mustang6g.com/forums/threads/digital-ipc-mod-for-the-s550-new-layouts-tsr-support-and-more.236097/) · [Reddit](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
 
 > [!IMPORTANT]
-> **Beta 3c is a prerelease.** Hardware testing of this build is pending. Check the version shown beside **Firmware** in the flasher before you start.
+> **Beta 4.2 is a prerelease.** Physical testing is pending. PonyPulse Web may offer a different release. Check the version shown beside **Firmware** before you start.
 
-## What's new in Beta 3c
+## What's new in Beta 4.2
+
+[Download Beta 4.2 Free](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/download/beta-4.2/PonyPulse-Beta-4.2.zip) · [SHA-256 checksums](Firmware/SHA256SUMS) · [Release notes](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-4.2)
+
+- **Ford GT** has a black center, white tachometer numbers through 3 and copper numbers up to the original redline. The fuel and coolant gauges sit higher to clear the lower trim. The drive mode selector expands around the current mode.
+- **Road** shows a larger blue Mustang GT. Nearby cars move along the lanes as they enter and leave the blind spots. When the cluster receives a same-side turn signal and blind-spot warning, the view zooms toward that car while leaving the turn guidance visible.
+- **Pony → Cards** lets you choose which cards to scroll through on supported layouts. Ford GT keeps its own card sequence.
+
+![Ford GT in the QNX emulator with turn guidance, tenth gear and the vacuum gauge](Screens/Ford-GT.png)
+
+## Included from Beta 3c
 
 ### Gauge and page memory
 
@@ -36,8 +46,6 @@ The cluster stores these choices in RAM during sleep. A full reset restores **Tr
 The [Last Call opening screen](Screens/Last-Call.png) replaces the Pony emblem with a blue Mustang GT. The Mach 1 opening remains available. If the cluster retains its settings, **Appearance Memory** restores your chosen layout after the opening finishes.
 
 **Show Gauges** puts Now Playing and Road directly after the three gauges. **Ford GT** adds [Now Playing](#ford-gt) between Boost and Blank.
-
-![Ford GT](Screens/Ford-GT.png)
 
 ![Twin Cowl Road card with a lead car, four following-distance bars and cars in both blind spots](Screens/Speed-Limit.png)
 
@@ -77,13 +85,13 @@ Open **Pony → Cluster Appearance**, select a layout and press **OK**.
 | S650 Track | Wide racing tach, central speed and gear | [View](Screens/S650-Track.png) |
 | Afterglow | Angled center panel, rising tach | [View](Screens/Afterglow.png) |
 | Red Sector | Left tach, central speed, red trim | [View](Screens/Red-Sector.png) |
-| Ford GT | Dotted tach, large gear, live gauge column | [View](Screens/Ford-GT.png) |
+| Ford GT | Copper tachometer, large gear, live gauge column | [View](Screens/Ford-GT.png) |
 
 ### Drive modes and MyColor
 
 Available modes depend on the car. The demo shows Normal, Sport, Sport+, Track, Drag Strip, Snow/Wet and MyMode.
 
-[Both Cowls](Screens/Cowl-Track.png) show a galloping pony. [Fox Body](Screens/Fox-Track.png) uses a center dial. [Ford GT](Screens/GT-Track.png) scrolls through mode initials. MyColor adjusts sweeps and trim while warning colors stay fixed.
+[Both Cowls](Screens/Cowl-Track.png) show a galloping pony. [Fox Body](Screens/Fox-Track.png) uses a center dial. [Ford GT](Screens/GT-Track.png) shows the full mode name during selection. MyColor adjusts sweeps and trim while warning colors stay fixed.
 
 ### Active exhaust
 
@@ -94,6 +102,8 @@ On equipped cars, the Twin Cowl header shows **green for Quiet**, **white for No
 | ![Four green exhaust rings in the Twin Cowl header](Screens/Exhaust-Header.png) | ![Four red exhaust tips below the Mustang’s rear bumper in Track mode](Screens/Exhaust-Tips.png) |
 
 ### Cards and steering-wheel controls
+
+In **Pony → Cards**, press **OK** to include or skip a card. At least one available card stays enabled. Ford GT uses its [own selector](#ford-gt).
 
 Select up to three gauges in **Pony → Gauges → Configure MyGauges**. Open **Pony → Gauges → Show Gauges**. Press **Down** to move through the table in order or **Up** to go back. [Ford GT](#ford-gt) has its own sequence.
 
@@ -128,7 +138,7 @@ The filtered reading displays one decimal without rounding up. **12.59 V** appea
 
 ### Ford GT
 
-![Ford GT showing the Now Playing card beside the gear indicator and the compact road on the left](Screens/Ford-GT-Now-Playing.png)
+![Earlier Ford GT layout showing the Now Playing card beside the gear indicator and the compact road on the left](Screens/Ford-GT-Now-Playing.png)
 
 **Down** cycles through Vacuum → Boost → **Now Playing** → Blank → Road → Vacuum. **Up** reverses the order. GT starts on Vacuum and EcoBoost on Boost.
 
@@ -140,7 +150,7 @@ The red zone starts at 7,500 RPM for GT and 6,400 RPM for EcoBoost. The shift ma
 
 - **Lanes** show gray for tracking, green for lock, pulsing green for a steering request and red for a warning.
 - **Adaptive cruise** shows lead distance in seven steps and the selected gap as one to four blue bars.
-- **Blind spots** work independently. Ford GT’s compact view flashes amber and gray for alerts.
+- **Blind spots** work independently. The Road view zooms in when the turn signal and blind-spot warning are active on the same side.
 - **SYNC** can temporarily replace a card with turn guidance. Media shows a matching artist when available.
 
 ## Compatibility
@@ -184,7 +194,7 @@ Open **Connection → DTCs** without signing in to read or clear supported diagn
 
 We’re considering **mph ↔ km/h** switching and **260 or 300 km/h** speedometer scales inspired by the Mach 1, Bullitt and Shelby. These would change the display only. They aren’t available in the web flasher yet. [Request a feature](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/issues/new) and tell us your model year, trim and what you’d like to change.
 
-[Beta 3c release notes](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3c) · [Archived firmware files](Firmware/) · [SHA-256 checksums](Firmware/SHA256SUMS)
+[Beta 4.2 release notes](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-4.2) · [Firmware files](Firmware/) · [SHA-256 checksums](Firmware/SHA256SUMS)
 
 ## Speed-limit signs and FORScan
 
@@ -236,9 +246,9 @@ We reduced CPU load by combining static artwork, reusing animation frames and sk
 
 ## Verification
 
-We checked all 166 firmware blocks and reproduced the **Beta 3c** ZIP byte for byte. In the final QNX simulation, the S650 Track display passed five screen checks. The run completed 116 display updates without warnings or resets.
+We checked all 166 firmware blocks and reproduced the **Beta 4.2 Free** ZIP byte for byte. In QNX, Ford GT completed seven checkpoints on the Free build with no display resets. These checks included manual fourth gear, automatic tenth gear, navigation, warning lights and drive mode selection.
 
-During development, we tested the same JF and JD files across 40 simulated display starts and all 130 combinations of zero to three gauges. We checked compass spacing across ten layouts and the S650 Track tachometer on both GT and EcoBoost. Some earlier simulations logged diagnostics warnings.
+For [Beta 3c](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3c), we tested its JF and JD files across 40 simulated display starts and all 130 combinations of zero to three gauges. We checked compass spacing across ten layouts and the S650 Track tachometer on both GT and EcoBoost. Some earlier simulations logged diagnostics warnings.
 
 An earlier Beta 2 simulation recorded a display reset near 5,800 RPM on S650 Track. Two repeat runs passed. This still needs a check on a spare cluster.
 
