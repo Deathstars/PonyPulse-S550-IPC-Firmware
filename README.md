@@ -6,7 +6,7 @@
 
 PonyPulse is custom firmware for Ford’s digital instrument cluster. It offers ten layouts, live gauges and cards you control from the steering wheel.
 
-[Installation](#installation) · [Step-by-step screenshots](INSTALLATION.md) · [Layouts](#choosing-a-layout) · [Card order](#cards-and-steering-wheel-controls) · [Speed-limit signs](#speed-limit-signs-and-forscan) · [Mustang6G](https://www.mustang6g.com/forums/threads/digital-ipc-mod-for-the-s550-new-layouts-tsr-support-and-more.236097/) · [Reddit](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
+[Installation](#installation) · [Step-by-step screenshots](INSTALLATION.md) · [In development](#in-development) · [Layouts](#choosing-a-layout) · [Card order](#cards-and-steering-wheel-controls) · [Speed-limit signs](#speed-limit-signs-and-forscan) · [Mustang6G](https://www.mustang6g.com/forums/threads/digital-ipc-mod-for-the-s550-new-layouts-tsr-support-and-more.236097/) · [Reddit](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
 
 > [!IMPORTANT]
 > **Beta 4.2 is a prerelease.** Physical testing is pending. PonyPulse Web may offer a different release. Check the version shown beside **Firmware** before you start.
@@ -20,6 +20,30 @@ PonyPulse is custom firmware for Ford’s digital instrument cluster. It offers 
 - **Pony → Cards** lets you choose which cards to scroll through on supported layouts. Ford GT keeps its own card sequence.
 
 ![Ford GT in the QNX emulator with turn guidance, tenth gear and the vacuum gauge](Screens/Ford-GT.png)
+
+## In development
+
+These previews show work in progress on the S550 digital cluster. See [the Beta 4.2 release notes](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-4.2) for what’s in that build.
+
+### Faster Settings and Pony menus
+
+We traced much of the menu lag to the way Ford’s original menus checked the car’s equipment. Moving the highlight down one row could make the cluster scan hundreds of entries again to decide which options to show.
+
+We rebuilt both menus from scratch using Ford’s original feature list and equipment checks. Scrolling and opening submenus now feel much smoother. Watch the highlight as we scroll through the Pony menu, open **Gauges** and switch to **Cards**.
+
+https://github.com/user-attachments/assets/b39d431f-db1b-4f15-99be-0853f8d94da1
+
+### Rear parking sensors in the cluster
+
+We’re testing a way to show readings from the rear parking sensors directly in the instrument cluster when you select **Reverse**. The preview shows the four sensor positions. We’ll share more once we’ve verified the readings in the car.
+
+![Reverse display preview with a Mustang seen from above and four rear sensor positions](https://github.com/user-attachments/assets/0d9b3c52-2e74-4f3a-8615-256677f10e9d)
+
+### A new 3D engine for the S550
+
+We built a new 3D engine specifically for this cluster. In this early test, the view moves from behind the Mustang to directly overhead and back. One idea we’d like to explore is letting the **Road** view shift smoothly into a bird’s-eye parking view when you select **Reverse**.
+
+https://github.com/user-attachments/assets/7b515656-2d50-4857-ac22-c31d33ad0f94
 
 ## Included from Beta 3c
 
